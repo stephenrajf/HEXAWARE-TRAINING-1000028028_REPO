@@ -1,0 +1,38 @@
+# ── Core API ──────────────────────────────────────────────────────────────────
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+pydantic>=2.7.0
+pydantic-settings>=2.2.0
+python-dotenv>=1.0.0
+python-multipart>=0.0.9
+
+# ── Embeddings ────────────────────────────────────────────────────────────────
+# Primary: OpenAI text-embedding-3-small (ADR-002)
+openai>=1.30.0
+# Fallback: local HF all-mpnet-base-v2 (air-gapped deployment)
+sentence-transformers>=2.7.0
+
+# ── Vector Store ──────────────────────────────────────────────────────────────
+# Primary local dev: ChromaDB (pgvector recommended for production — see ADR-003)
+chromadb>=0.5.0
+# pgvector / PostgreSQL (production)
+psycopg2-binary>=2.9.9
+pgvector>=0.2.4
+
+# ── LLM + Reranker ────────────────────────────────────────────────────────────
+# Gemini (generation & reranking — ADR-005, ADR-006)
+google-generativeai>=0.7.0
+
+# ── Retrieval ─────────────────────────────────────────────────────────────────
+rank-bm25>=0.2.2          # BM25 keyword leg of hybrid retrieval (ADR-004)
+
+# ── Tokenisation ─────────────────────────────────────────────────────────────
+tiktoken>=0.7.0            # token_estimate for chunker
+
+# ── Evaluation ────────────────────────────────────────────────────────────────
+ragas>=0.1.0
+datasets>=2.19.0
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+httpx>=0.27.0
+tenacity>=8.3.0            # retry logic for external API calls
